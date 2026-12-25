@@ -8,6 +8,12 @@ found and fixed, EA's own, not port damage.**
 
 ---
 
+## Apple Silicon graphics fixes in this fork
+
+On an M1 Pro, overlapping range indicators could show a stripe of the wrong colour.
+The fix removed all nine colour mismatches in the test scene. River and shoreline
+foam now use the correct depth texture on Metal.
+
 ## An online home with your friends on it
 
 Friends used to sit behind a key in a box of their own, so you had to open it to find out whether anybody was on. They now stand down the left side of the online home, sorted by what you can do about them: requests to answer first, then who is in a match and what it is, who waits in a room you can join with one click, who is free to be invited. Those who are offline fold away under their count. Below them is your party of up to four, with an empty seat to click when you want somebody in it.

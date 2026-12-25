@@ -612,6 +612,15 @@ install_shadercross() {
   step "SDL_shadercross 1ff05bec -> Libraries/Source/SDL_shadercross"
 }
 
+install_shadercross_patch() {
+  local destination="$libraries/Source/SDL_shadercross"
+  local patch="$libraries/Source/shadercross-metal-bindings.patch"
+  if grep -q 'ZH: match separate images by binding' "$destination/src/SDL_shadercross.c"; then return 0; fi
+  GIT_CEILING_DIRECTORIES="$libraries/Source" \
+    git -C "$destination" -c core.autocrlf=false apply "$patch"
+  step "shadercross-metal-bindings.patch -> Libraries/Source/SDL_shadercross"
+}
+
 # --- FreeType 2.14.3 (released 2026-03-22; the newest stable tag on 2026-09-26), pinned to the
 # release's commit 0a0221a1: the glyph rasteriser under render2dsentence off Windows (decision 6, D6).
 # POSIX only; Windows draws text with GDI. Its TrueType interpreter v35 is what reproduces GDI's
@@ -791,6 +800,7 @@ install_miniaudio
 install_glslang
 install_spirv_cross
 install_shadercross
+install_shadercross_patch
 install_freetype
 install_ffmpeg
 install_mbedtls

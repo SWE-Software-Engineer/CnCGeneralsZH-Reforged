@@ -4273,6 +4273,7 @@ Libraries/Source/profile/profile_result.h
 Libraries/Source/profile/test1/test1.cpp
 Libraries/Source/profile/test1/test1.dsp
 Libraries/Source/sdl3-metal-windowless.patch
+Libraries/Source/shadercross-metal-bindings.patch
 Libraries/Source/template.cpp
 Libraries/Source/template.h
 Main/Generals.ico

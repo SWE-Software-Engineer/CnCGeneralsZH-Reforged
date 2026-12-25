@@ -110,6 +110,8 @@ static void cpu()
         if(!require(SDL3_Compile_HLSL_To_SPIRV(native,false,spirv,log),log))continue;
         unsigned samplers=0,uniforms=0;SDL3_Shader_Slots(spirv,false,samplers,uniforms);CHECK(samplers==8 && uniforms==1);
         require(SDL3_Translate_SPIRV_To_MSL(spirv,false,msl,log),log);CHECK(msl.find("main0")!=std::string::npos);
+        // SceneDepth is loaded without a sampler. It must not alias Texture0 on Metal.
+        CHECK(msl.find("SceneDepth [[texture(7)]]")!=std::string::npos);
         if(state==0)reflect(spirv);
     }
     PixelPipelineDescription plain{};std::string source;
@@ -191,7 +193,8 @@ struct FoamGpu
     }
     bool init()
     {
-        Device=SDL_CreateGPUDevice(SDL_GPU_SHADERFORMAT_SPIRV,true,"vulkan");
+        // Match the game's shader backends so this readback also runs on Metal.
+        Device=SDL_CreateGPUDevice(SDL_GPU_SHADERFORMAT_SPIRV | SDL_GPU_SHADERFORMAT_MSL,true,nullptr);
         if(!Device)std::printf("GPU init: %s\n",SDL_GetError());
         CHECK(Device);if(!Device)return false;
         std::printf("GPU backend: %s\n",SDL_GetGPUDeviceDriver(Device));
