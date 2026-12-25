@@ -460,7 +460,13 @@ int main(int argc,char **argv)
     if(!failures && argc>1 && !std::strcmp(argv[1],"--gpu")) {
         setenv("ZH_SUN_SHADOW_MODE","mapped",1);
         if(!SDL_Init(SDL_INIT_VIDEO) || device->Create_Gpu_Frame(true)!=D3D_OK)result=77;
+#if !defined(__linux__)
+        // check_gpu draws inside a mapped sun shadow scene, which SunShadow::Begin gives on Linux only
+        // (PosixDevice9SunShadow.cpp; docs/sdl-sun-shadows.md).  Elsewhere there is nothing to check.
+        else {std::printf("SKIP GPU: mapped sun shadows are Linux-only\n");result=77;}
+#else
         else {check_gpu(device);result=failures?1:0;}
+#endif
     }
     if(device)device->Release();if(api)api->Release();
     if(result==0 && argc>1 && !std::strcmp(argv[1],"--gpu")) {check_receiver_failures();check_terrain_policy();check_wrapper_cache();result=failures?1:0;}

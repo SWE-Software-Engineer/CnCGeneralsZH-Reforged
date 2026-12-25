@@ -149,7 +149,9 @@ static int gpu()
             const auto mirror=f.Device->Begin_Post_View(true,1,100,true);
             CHECK(!f.Device->Takes_Model_Effect(DRAW_EFFECT_CLOAK));f.Device->End_Post_View(mirror);
             CHECK(f.Device->Takes_Model_Effect(DRAW_EFFECT_CLOAK));
+#if defined(__linux__) // the mapped sun pass is Linux-only (SunShadow::Begin, PosixDevice9SunShadow.cpp)
             CHECK(SunShadow::Begin(f.Device,16));CHECK(!f.Device->Takes_Model_Effect(DRAW_EFFECT_CLOAK));CHECK(SunShadow::End(f.Device));
+#endif
             CHECK(f.Device->Takes_Model_Effect(DRAW_EFFECT_CLOAK));
             f.Device->Post_Stand_In(nullptr,nullptr);CHECK(!f.Device->Takes_Model_Effect(DRAW_EFFECT_CLOAK)); // arbitrary/special RTT
             f.Device->Post_Stand_In(standIn,surface);f.Device->End_Post_View(f.Scope);
