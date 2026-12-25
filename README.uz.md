@@ -10,7 +10,7 @@ O‘yin Mac’da Metal orqali ishlaydi. Ilovani Finder yordamida o‘rnatasiz. W
 
 **DMG ichida faqat o‘yin dvigateli bor.** Sizga o‘zingizdagi **Generals** va **Zero Hour** o‘yinlarining to‘liq o‘rnatilgan papkalari ham kerak.
 
-[**Mac uchun Zero Hour Reforged 5.1.0 ni yuklab olish (.dmg)**](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/download/macos-5.1.0-arm64/Zero-Hour-Reforged.dmg) · [Reliz haqida](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/tag/macos-5.1.0-arm64)
+[**Mac uchun Zero Hour Reforged 5.1.0 R2 ni yuklab olish (.dmg)**](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/download/macos-5.1.0-r2-arm64/Zero-Hour-Reforged.dmg) · [Reliz haqida](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/tag/macos-5.1.0-r2-arm64)
 
 ## O‘rnatish va o‘ynash
 

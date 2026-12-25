@@ -10,6 +10,10 @@ found and fixed, EA's own, not port damage.**
 
 ## Apple Silicon graphics fixes in this fork
 
+Day and night lighting changes now reuse the terrain beyond the map edge.
+Only visible sections need new colours, removing the repeated pauses from
+rebuilding the entire border as the sun moves.
+
 On an M1 Pro, overlapping range indicators could show a stripe of the wrong colour.
 The fix removed all nine colour mismatches in the test scene. River and shoreline
 foam now use the correct depth texture on Metal.

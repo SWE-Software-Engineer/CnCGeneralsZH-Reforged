@@ -538,7 +538,7 @@ protected:
 	Int m_shoreLineTileSortMaxCoordinate;	///<keep track of coordinate range along axis used for m_shoreLineSortInfos
 	Int m_shoreLineTileSortMinCoordinate;
 	/** The ground past the heightmap's last sample (TerrainSkirt.h), in pieces the camera culls.  Made
-		on the first draw after the map or its light changed, thrown away with the map's resources. */
+		on the first draw after the map changed, thrown away with the map's resources. */
 	struct SkirtChunk
 	{
 		DX8VertexBufferClass *vertices;
@@ -546,7 +546,12 @@ protected:
 		DX8VertexBufferClass *blendVertices;	///< the layer laid over where two patches meet, its share in the alpha; NULL for none
 		Int blendQuads;
 		Vector3 low, high;
+		std::vector<Vector3> normals;
+		std::vector<UnsignedShort> blendSource; // first base vertex for each overlay quad
+		Bool needsLight;
 	};
+	void invalidateSkirtLight();
+	void relightSkirtChunk(SkirtChunk &chunk);
 	DX8VertexBufferClass *makeSkirtVertices(const std::vector<VERTEX_FORMAT> &verts);
 	std::vector<SkirtChunk> m_skirtChunks;
 	DX8IndexBufferClass *m_skirtIndices;	///< quad after quad, shared by every chunk

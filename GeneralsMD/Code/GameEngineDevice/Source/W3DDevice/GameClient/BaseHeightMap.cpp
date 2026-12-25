@@ -52,6 +52,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <algorithm>
+#include <utility>
 #include <chrono>
 #include <assetmgr.h>
 #include <texture.h>
@@ -2578,6 +2579,7 @@ void BaseHeightMapRenderObjClass::refreshStaticDiffuseInputs(void)
 		 cells stale anyway; the mode is walked too. */
 	const Int sunApart = sunPerPixelBaked() ? 1 : 0;
 	walk.bits(&sunApart, sizeof(sunApart));
+	const bool shapeChanged = walk.changed;
 	if (!sunApart) {
 		walk.bits(TheGlobalData->m_terrainLightPos, numLights*sizeof(Coord3D));
 		walk.bits(TheGlobalData->m_terrainDiffuse, numLights*sizeof(RGBColor));
@@ -2613,8 +2615,12 @@ void BaseHeightMapRenderObjClass::refreshStaticDiffuseInputs(void)
 		return;
 
 	m_terrainContentVersion++;
-	if (!firstWalk)
-		m_skirtStale = TRUE;	// the light it baked moved; a first walk only learns what it was built with
+	if (!firstWalk) {
+		if (shapeChanged)
+			m_skirtStale = TRUE;
+		else
+			invalidateSkirtLight();
+	}
 	m_staticDiffuseInputs.resize(walk.pos);
 	const size_t cells = (size_t)shape[0]*shape[1];
 	if (++m_staticDiffuseGeneration == 0 || m_staticDiffuseCells.size() != cells) {
@@ -2910,7 +2916,10 @@ void BaseHeightMapRenderObjClass::staticLightingChanged( void )
 	m_needFullUpdate = true;
 	m_staticDiffuseStale = true;	// before the roads below ask for theirs
 	m_terrainContentVersion++;
-	m_skirtStale = TRUE;	// its light is baked in
+	if (DayNight_groundRetint() == DAYNIGHT_GROUND_SPREAD)
+		invalidateSkirtLight();
+	else
+		m_skirtStale = TRUE;
 	m_skirtSceneryStale = TRUE;	// its trees' light is baked at their one fill, and night or snow picks the models
 
 	// Cause the scorches to get updated with new lighting.
@@ -2941,6 +2950,8 @@ void BaseHeightMapRenderObjClass::terrainHeightChanged( Int x, Int y )
 	const Int PAD = 2;
 	m_terrainContentVersion++;
 	m_drawnRevision++;	// the map's samples moved; the half cell table follows at the next updateBlock
+	if (m_map && (x <= PAD || y <= PAD || x >= m_map->getXExtent()-1-PAD || y >= m_map->getYExtent()-1-PAD))
+		m_skirtStale = TRUE;
 	if (!m_hasDirtyRegion)
 	{
 		m_dirtyRegion.lo.x = x - PAD;
@@ -3864,6 +3875,51 @@ Real BaseHeightMapRenderObjClass::getRoadHeight(Real x, Real y)
 	return getMaxCellHeight(x, y);
 }
 
+void BaseHeightMapRenderObjClass::invalidateSkirtLight()
+{
+	// A light change must never cancel a pending rebuild of the edge or its textures.
+	if (m_skirtStale)
+		return;
+	if (m_skirtChunks.empty() || m_skirtChunks.front().normals.empty() || sunPerPixelBaked()) {
+		m_skirtStale = TRUE;
+		return;
+	}
+	for (auto &chunk : m_skirtChunks)
+		chunk.needsLight = TRUE;
+}
+
+void BaseHeightMapRenderObjClass::relightSkirtChunk(SkirtChunk &chunk)
+{
+	// PosixBufferStorage keeps the bytes across locks and versions each write for Metal.
+	// Leave the fade and the texture weights in their respective alpha channels.
+	DX8VertexBufferClass::WriteLockClass baseLock(chunk.vertices);
+	VERTEX_FORMAT *base = (VERTEX_FORMAT*)baseLock.Get_Vertex_Array();
+	if (!base)
+		return;
+	Vector3 rays[MAX_GLOBAL_LIGHTS];
+	for (Int l = 0; l < TheGlobalData->m_numGlobalLights; ++l) {
+		const Coord3D &pos = TheGlobalData->m_terrainLightPos[l];
+		rays[l].Set(-pos.x, -pos.y, -pos.z);
+	}
+	for (size_t i = 0; i < chunk.normals.size(); ++i) {
+		const UnsignedInt fade = base[i].diffuse & 0xff000000;
+		doTheLight(&base[i], rays, &chunk.normals[i], NULL, 0, FALSE);
+		base[i].diffuse = fade | (base[i].diffuse & 0x00ffffff);
+	}
+	if (chunk.blendVertices) {
+		DX8VertexBufferClass::WriteLockClass blendLock(chunk.blendVertices);
+		VERTEX_FORMAT *blend = (VERTEX_FORMAT*)blendLock.Get_Vertex_Array();
+		if (!blend)
+			return;
+		for (size_t q = 0; q < chunk.blendSource.size(); ++q)
+			for (Int k = 0; k < 4; ++k) {
+				auto &color = blend[4*q+k].diffuse;
+				color = (color & 0xff000000) | (base[chunk.blendSource[q]+k].diffuse & 0x00ffffff);
+			}
+	}
+	chunk.needsLight = FALSE;
+}
+
 /** The skirt's vertices, every quad two cells a side on the map's even grid so each carries one
 whole tile of the terrain texture.  It starts a cell inside the map, sunk under it there, and ends
 where the fade has taken all its light; the light is the whole static light, sun included, baked
@@ -3998,6 +4054,11 @@ void BaseHeightMapRenderObjClass::buildSkirt(void)
 	}
 
 	const Bool varied = sunPerPixelBaked();
+#ifdef __APPLE__
+	const bool cacheLight = !varied;
+#else
+	const bool cacheLight = false; // native D3D buffers may be write-only
+#endif
 	const Int reach = TerrainSkirt::CELLS;	// even, so the quads below start on the even grid
 	const Int loX = -reach, loY = -reach;
 	const Int hiX = w-1 + reach, hiY = h-1 + reach;
@@ -4031,6 +4092,8 @@ void BaseHeightMapRenderObjClass::buildSkirt(void)
 
 	for (Int chunkY = loY; chunkY < hiY; chunkY += 2*SKIRT_CHUNK)
 		for (Int chunkX = loX; chunkX < hiX; chunkX += 2*SKIRT_CHUNK) {
+			SkirtChunk chunk;
+			chunk.needsLight = FALSE;
 			verts.clear();
 			blendVerts.clear();
 			Vector3 low(1.0e9f, 1.0e9f, 1.0e9f), high(-1.0e9f, -1.0e9f, -1.0e9f);
@@ -4065,6 +4128,8 @@ void BaseHeightMapRenderObjClass::buildSkirt(void)
 						const Vector3 n2f(0, 2*MAP_XY_FACTOR, skirtHeight(x, y+1, edge, FALSE) - skirtHeight(x, y-1, edge, FALSE));
 						Vector3 normal;
 						Vector3::Normalized_Cross_Product(l2r, n2f, &normal);
+						if (cacheLight)
+							chunk.normals.push_back(normal);
 						doTheLight(&v, lightRay, &normal, NULL, 0, FALSE);
 						if (varied) {	// the shade the map's own pixels take beside it (TerrainSkirt::variation)
 							float shade[3];
@@ -4089,6 +4154,8 @@ void BaseHeightMapRenderObjClass::buildSkirt(void)
 					for (Int l = 1; l < layerCount; l++) {
 						if (layers[l].sourceTile < 0)
 							continue;
+						if (cacheLight)
+							chunk.blendSource.push_back((UnsignedShort)(verts.size()-4));
 						float overU[4], overV[4];
 						layerUV(layers[l], overU, overV);
 						for (Int k = 0; k < 4; k++) {
@@ -4102,7 +4169,6 @@ void BaseHeightMapRenderObjClass::buildSkirt(void)
 				}
 			if (verts.empty())
 				continue;
-			SkirtChunk chunk;
 			chunk.quads = (Int)verts.size()/4;
 			chunk.blendQuads = (Int)blendVerts.size()/4;
 			chunk.low = low - Vector3(1.0f, 1.0f, 1.0f);
@@ -4117,7 +4183,7 @@ void BaseHeightMapRenderObjClass::buildSkirt(void)
 				m_skirtStale = FALSE;
 				return;
 			}
-			m_skirtChunks.push_back(chunk);
+			m_skirtChunks.push_back(std::move(chunk));
 			totalQuads += chunk.quads;
 			totalBlendQuads += chunk.blendQuads;
 		}
@@ -4566,8 +4632,11 @@ void BaseHeightMapRenderObjClass::drawSkirt(RenderInfoClass &rinfo)
 	for (size_t i = 0; i < m_skirtChunks.size(); i++) {
 		AABoxClass box;
 		box.Init(MinMaxAABoxClass(m_skirtChunks[i].low, m_skirtChunks[i].high));
-		if (CollisionMath::Overlap_Test(frustum, box) != CollisionMath::OUTSIDE)
+		if (CollisionMath::Overlap_Test(frustum, box) != CollisionMath::OUTSIDE) {
+			if (m_skirtChunks[i].needsLight)
+				relightSkirtChunk(m_skirtChunks[i]);
 			visible.push_back((Int)i);
+		}
 	}
 	if (visible.empty())
 		return;
