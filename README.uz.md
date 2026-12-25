@@ -1,0 +1,36 @@
+<picture><source media="(prefers-color-scheme: dark)" srcset=".github/media/banner-dark.png"><img alt="Zero Hour Reforged" src=".github/media/banner-light.png" width="800"></picture>
+
+[English](README.md) · **O‘zbekcha** · [Boshqa platformalar](docs/overview.md) · [Dasturchilar uchun](docs/macos-uz.md)
+
+# Mac’da Zero Hour o‘ynash
+
+O‘yin Mac’da Metal orqali ishlaydi. Ilovani Finder yordamida o‘rnatasiz. Windows, Wine va Terminal kerak bo‘lmaydi.
+
+**Yuklashdan oldin** · Mac’da macOS 13 yoki yangiroq tizim va Apple M seriyasidagi chip bo‘lishi kerak. Buni **Apple menyusi → About This Mac** orqali tekshiring. Ushbu DMG Intel Mac uchun mos emas.
+
+**DMG ichida faqat o‘yin dvigateli bor.** Sizga o‘zingizdagi **Generals** va **Zero Hour** o‘yinlarining to‘liq o‘rnatilgan papkalari ham kerak.
+
+[**Mac uchun Zero Hour Reforged 5.1.0 ni yuklab olish (.dmg)**](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/download/macos-5.1.0-arm64/Zero-Hour-Reforged.dmg) · [Reliz haqida](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/tag/macos-5.1.0-arm64)
+
+## O‘rnatish va o‘ynash
+
+1. **Downloads** papkasidan **Zero-Hour-Reforged.dmg** faylini ikki marta bosing.
+2. Ochilgan oynada **Zero Hour Reforged** belgisini **Applications** ustiga sudrang. Nusxalash tugagach, Finder’da disk nomi yonidagi ⏏ tugmasini bosing.
+3. **Finder → Applications → Zero Hour Reforged** orqali ilovani oching. Ogohlantirish chiqsa, quyidagi izohni o‘qing.
+4. Ilova papka so‘rasa, ichida `INIZH.big` bo‘lgan **Zero Hour** papkasini tanlang va **Use This Folder** tugmasini bosing. Yana so‘rasa, ichida `Textures.big` bo‘lgan **Generals** papkasini tanlang.
+
+Ikkala o‘yin papkasini Mac’da saqlang. Keyingi safar **Applications** ichidagi ilovani ochish kifoya.
+
+## Birinchi marta ochganda
+
+**macOS dasturchini tekshira olmadi.** Ilova mahalliy imzolangan, Apple tekshiruvidan o‘tmagan. Yuklagan faylingizga ishonsangiz, [Apple yo‘riqnomasini](https://support.apple.com/en-us/102445) ko‘ring. Birinchi urinishdan keyin **System Settings → Privacy & Security → Open Anyway** tugmasi paydo bo‘lishi mumkin. Tizim zararli dastur yoki buzilgan fayl haqida xabar bersa, davom etmang.
+
+**“No INIZH.big” yoki “No Textures.big” chiqyaptimi?** Finder’da xabarda ko‘rsatilgan faylni qidiring. O‘yin oynasida shu fayl joylashgan papkani tanlang. Faqat ikkita faylni ko‘chirish yetmaydi. RAR, `setup.exe` yoki `data*.bin` turgan papka ham mos kelmaydi. [Papkalarning joylashuv namunasi](docs/macos-uz.md#yangi-macda-ornatish)
+
+![Neft minoralari yonidagi jang](.github/media/hero.jpg)
+
+## Loyiha haqida
+
+Bu [Zero Hour Reforged](https://github.com/olcayseygan/CnCGeneralsZH-Reforged) loyihasining mustaqil, o‘zgartirilgan versiyasi. Metal’da ta’sir doirasi va suv ko‘pigi bilan bog‘liq ikkita grafik xato tuzatildi. Loyiha Electronic Arts bilan bog‘liq emas.
+
+[Mac uchun texnik qo‘llanma](docs/macos-uz.md) · [Mualliflar](NOTICE.md) · [Litsenziya](LICENSE.md)
