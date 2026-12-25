@@ -31,3 +31,21 @@ build64/
 
 # JetBrains IDE settings
 .idea/
+
+# Local macOS files, installer media and personal game data
+.DS_Store
+/*.app/
+/Pasted *.png
+/CNC Generals & Zero Hour/
+/Zero Hour/
+/Command and Conquer Generals Zero Hour Data/
+*.[rR][aA][rR]
+*.[iI][sS][oO]
+*.[bB][iI][gG]
+*.[rR][eE][pP]
+*.[sS][aA][vV]
+/Options.ini
+/Registry.ini
+
+# Local disk image outputs
+/*.dmg
