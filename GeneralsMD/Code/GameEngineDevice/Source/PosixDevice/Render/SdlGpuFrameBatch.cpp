@@ -35,6 +35,12 @@
 // unbounded transfer buffer.
 static const size_t BATCH_LIMIT = 64u * 1024u * 1024u;
 
+// The transfer buffer kept between batches is never larger than this; a batch that needs more stages
+// in one of its own (Record_Batch).  And after this many batches the kept one is made again, sized
+// by what they needed: at 3456x2234, 97% of a match's batches stage under 4 MB.
+static const uint32_t KEPT_TRANSFER_LIMIT = 16u * 1024u * 1024u;
+static const uint32_t KEPT_TRANSFER_BATCHES = 1024;
+
 // Every staged and uploaded range starts on this: enough for any vertex or index offset and for a texel
 // block's copy on every backend.
 static const uint32_t STAGING_ALIGNMENT = 16;
@@ -343,8 +349,10 @@ void SdlGpuFrame::End_Batch()
 	// The batch that could use these has been submitted: SDL keeps each until the GPU is done with it.
 	for (size_t i = 0; i < DeadTextures.size(); ++i) SDL_ReleaseGPUTexture(GpuDevice, DeadTextures[i]);
 	for (size_t i = 0; i < DeadBuffers.size(); ++i) SDL_ReleaseGPUBuffer(GpuDevice, DeadBuffers[i]);
+	for (size_t i = 0; i < DeadTransfers.size(); ++i) SDL_ReleaseGPUTransferBuffer(GpuDevice, DeadTransfers[i]);
 	DeadTextures.clear();
 	DeadBuffers.clear();
+	DeadTransfers.clear();
 	++BatchNumber;
 }
 
@@ -359,18 +367,47 @@ bool SdlGpuFrame::Record_Batch(SDL_GPUCommandBuffer * commands)
 	const uint32_t upload_base = (uint32_t)((stream_size + STAGING_ALIGNMENT - 1) & ~(STAGING_ALIGNMENT - 1));
 	const uint32_t total = upload_base + (uint32_t)UploadBytes.size();
 	if (total > 0) {
-		if (TransferSize < total) {
-			if (Transfer != NULL) SDL_ReleaseGPUTransferBuffer(GpuDevice, Transfer);
-			TransferSize = total + total / 2;
+		// The kept buffer is cycled, and SDL keeps every copy a cycle ever made for as long as the buffer
+		// lives: a load, which submits faster than the GPU finishes, left 46.  Sized by the largest batch
+		// ever (a load's textures, 85 MB at 3456x2234) that was 5.9 GB held for the whole match.  So a
+		// batch over the limit stages in a buffer of its own, released once submitted, and the kept one
+		// is released and made again every KEPT_TRANSFER_BATCHES, which lets go of the copies with it.
+		const bool own_transfer = total > KEPT_TRANSFER_LIMIT;
+		SDL_GPUTransferBuffer * transfer = NULL;
+		if (own_transfer) {
 			SDL_GPUTransferBufferCreateInfo info;
 			SDL_zero(info);
 			info.usage = SDL_GPU_TRANSFERBUFFERUSAGE_UPLOAD;
-			info.size = TransferSize;
-			Transfer = SDL_CreateGPUTransferBuffer(GpuDevice, &info);
-			if (Transfer == NULL) {
-				TransferSize = 0;
+			info.size = total;
+			transfer = SDL_CreateGPUTransferBuffer(GpuDevice, &info);
+			if (transfer == NULL) {
 				return false;
 			}
+			DeadTransfers.push_back(transfer);
+		}
+		else {
+			const bool renew = TransferBatches >= KEPT_TRANSFER_BATCHES;
+			if (TransferNeed < total) TransferNeed = total;
+			++TransferBatches;
+			if (TransferSize < total || renew) {
+				if (Transfer != NULL) SDL_ReleaseGPUTransferBuffer(GpuDevice, Transfer);
+				Transfer = NULL;
+				TransferSize = (std::min)(TransferNeed + TransferNeed / 2, KEPT_TRANSFER_LIMIT);
+				if (renew) {
+					TransferNeed = total;
+					TransferBatches = 1;
+				}
+				SDL_GPUTransferBufferCreateInfo info;
+				SDL_zero(info);
+				info.usage = SDL_GPU_TRANSFERBUFFERUSAGE_UPLOAD;
+				info.size = TransferSize;
+				Transfer = SDL_CreateGPUTransferBuffer(GpuDevice, &info);
+				if (Transfer == NULL) {
+					TransferSize = 0;
+					return false;
+				}
+			}
+			transfer = Transfer;
 		}
 		if (StreamBufferSize < stream_size) {
 			if (StreamBuffer != NULL) SDL_ReleaseGPUBuffer(GpuDevice, StreamBuffer);
@@ -385,35 +422,35 @@ bool SdlGpuFrame::Record_Batch(SDL_GPUCommandBuffer * commands)
 				return false;
 			}
 		}
-		// Cycled: the batch before may still be reading the last contents.
-		uint8_t * mapped = (uint8_t *)SDL_MapGPUTransferBuffer(GpuDevice, Transfer, true);
+		// Cycled: the batch before may still be reading the last contents.  A batch's own is new.
+		uint8_t * mapped = (uint8_t *)SDL_MapGPUTransferBuffer(GpuDevice, transfer, !own_transfer);
 		if (mapped == NULL) {
 			return false;
 		}
 		if (!StreamBytes.empty()) memcpy(mapped, &StreamBytes[0], StreamBytes.size());
 		if (!UploadBytes.empty()) memcpy(mapped + upload_base, &UploadBytes[0], UploadBytes.size());
-		SDL_UnmapGPUTransferBuffer(GpuDevice, Transfer);
+		SDL_UnmapGPUTransferBuffer(GpuDevice, transfer);
 
 		SDL_GPUCopyPass * copy = SDL_BeginGPUCopyPass(commands);
 		if (copy == NULL) {
 			return false;
 		}
 		if (stream_size > 0) {
-			SDL_GPUTransferBufferLocation source = { Transfer, 0 };
+			SDL_GPUTransferBufferLocation source = { transfer, 0 };
 			SDL_GPUBufferRegion region = { StreamBuffer, 0, stream_size };
 			SDL_UploadToGPUBuffer(copy, &source, &region, true);
 		}
 		for (size_t i = 0; i < Uploads.size(); ++i) {
 			const Upload & upload = Uploads[i];
 			if (upload.Buffer != NULL) {
-				SDL_GPUTransferBufferLocation source = { Transfer, upload_base + upload.Offset };
+				SDL_GPUTransferBufferLocation source = { transfer, upload_base + upload.Offset };
 				SDL_GPUBufferRegion region = { upload.Buffer, 0, upload.Size };
 				SDL_UploadToGPUBuffer(copy, &source, &region, true);
 			}
 			else {
 				SDL_GPUTextureTransferInfo source;
 				SDL_zero(source);
-				source.transfer_buffer = Transfer;
+				source.transfer_buffer = transfer;
 				source.offset = upload_base + upload.Offset;
 				SDL_GPUTextureRegion region;
 				SDL_zero(region);

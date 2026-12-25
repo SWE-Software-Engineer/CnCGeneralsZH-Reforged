@@ -10,6 +10,12 @@ found and fixed, EA's own, not port damage.**
 
 ## Apple Silicon graphics fixes in this fork
 
+Memory use during a match is down from 7.5 GB to 1.6 GB at 3456x2234.
+The upload buffer kept between frames was sized by the largest batch of the
+load screen and never shrank, and the graphics layer held dozens of copies of
+it. It is now sized by what recent frames needed, and a large batch uses a
+buffer of its own that is freed once drawn.
+
 Day and night lighting changes now reuse the terrain beyond the map edge.
 Only visible sections need new colours, removing the repeated pauses from
 rebuilding the entire border as the sun moves.

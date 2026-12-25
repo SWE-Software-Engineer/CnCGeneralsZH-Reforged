@@ -490,6 +490,7 @@ private:
 	std::vector<Upload> Uploads;
 	std::vector<SDL_GPUTexture *> DeadTextures;
 	std::vector<SDL_GPUBuffer *> DeadBuffers;
+	std::vector<struct SDL_GPUTransferBuffer *> DeadTransfers;	///< one batch's own staging, released once it is submitted
 	uint64_t BatchNumber;
 	SDL_GPUShader * ClearVertex;			///< the clear draw's programs, and its pipelines by what it clears
 	SDL_GPUShader * ClearPixel;
@@ -500,8 +501,10 @@ private:
 	void Append_Native_Draw(const SdlTarget &, const SdlRecordedDraw &, const SdlNativeUniformBlock *, unsigned);
 	SDL_GPUBuffer * StreamBuffer;		///< the staging stream on the GPU, grown as needed
 	uint32_t StreamBufferSize;
-	struct SDL_GPUTransferBuffer * Transfer;
+	struct SDL_GPUTransferBuffer * Transfer;	///< kept and cycled; renewed by what its batches needed (Record_Batch)
 	uint32_t TransferSize;
+	uint32_t TransferNeed = 0;		///< the most one of its batches staged
+	uint32_t TransferBatches = 0;	///< batches it has staged
 
 	// The gamma pass, made the first time a ramp is not the identity.
 	SDL_GPUShader * GammaVertex;

@@ -8,7 +8,7 @@ This community build runs natively with Metal. You can install it in Finder with
 
 **Before you download** · You need macOS 13 or later, a Mac with an Apple M-series chip and the installed game files from your own copies of **Generals** and **Zero Hour**. The DMG contains the engine only. Check your chip in **Apple menu → About This Mac**. This download does not support Intel Macs.
 
-[**Download Zero Hour Reforged 5.1.0 R2 for Mac (.dmg)**](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/download/macos-5.1.0-r2-arm64/Zero-Hour-Reforged.dmg) · [Release notes and checksum](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/tag/macos-5.1.0-r2-arm64)
+[**Download Zero Hour Reforged 5.1.0 R3 for Mac (.dmg)**](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/download/macos-5.1.0-r3-arm64/Zero-Hour-Reforged.dmg) · [Release notes and checksum](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/tag/macos-5.1.0-r3-arm64)
 
 ## Install and play
 
