@@ -10,7 +10,7 @@ O‘yin Mac’da Metal orqali ishlaydi. Ilovani Finder yordamida o‘rnatasiz. W
 
 **DMG ichida faqat o‘yin dvigateli bor.** Sizga o‘zingizdagi **Generals** va **Zero Hour** o‘yinlarining to‘liq o‘rnatilgan papkalari ham kerak.
 
-[**Mac uchun Zero Hour Reforged 5.1.0 R4 ni yuklab olish (.dmg)**](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/download/macos-5.1.0-r4-arm64/Zero-Hour-Reforged.dmg) · [Reliz haqida](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/tag/macos-5.1.0-r4-arm64)
+[**Mac uchun Zero Hour Reforged 5.1.0 R5 ni yuklab olish (.dmg)**](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/download/macos-5.1.0-r5-arm64/Zero-Hour-Reforged.dmg) · [Reliz haqida](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/tag/macos-5.1.0-r5-arm64)
 
 ## O‘rnatish va o‘ynash
 
@@ -36,6 +36,8 @@ R4 versiyasidan boshlab o‘yin to‘liq o‘zbek tilida: menyular, sozlamalar, 
 3. **Accept** tugmasini bosing, o‘yindan chiqib, qayta oching. Til keyingi ochilishda almashadi.
 
 Qaytarish uchun xuddi shu ro‘yxatdan **English** ni tanlang. Terminal orqali ham bo‘ladi: `Options.ini` fayliga `TextLanguage = 7` qatori o‘zbekchani yoqadi (fayl `~/Library/Application Support/Command and Conquer Generals Zero Hour Data/` ichida).
+
+O‘zbekcha matnda tugmalar Mac klaviaturasidagi nomi bilan yozilgan: **Control**, **Option**, **Return** (Windows’dagi Ctrl, Alt, Enter o‘rniga). O‘yin Mac’da aynan shu tugmalarni ishlatadi.
 
 ![O‘zbekcha menyu](docs/uzbekcha-menyu.jpg)
 

@@ -8,7 +8,7 @@ This community build runs natively with Metal. You can install it in Finder with
 
 **Before you download** · You need macOS 13 or later, a Mac with an Apple M-series chip and the installed game files from your own copies of **Generals** and **Zero Hour**. The DMG contains the engine only. Check your chip in **Apple menu → About This Mac**. This download does not support Intel Macs.
 
-[**Download Zero Hour Reforged 5.1.0 R4 for Mac (.dmg)**](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/download/macos-5.1.0-r4-arm64/Zero-Hour-Reforged.dmg) · [Release notes and checksum](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/tag/macos-5.1.0-r4-arm64)
+[**Download Zero Hour Reforged 5.1.0 R5 for Mac (.dmg)**](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/download/macos-5.1.0-r5-arm64/Zero-Hour-Reforged.dmg) · [Release notes and checksum](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/tag/macos-5.1.0-r5-arm64)
 
 ## Install and play
 
@@ -34,6 +34,8 @@ From R4 the whole game is available in Uzbek: menus, options, buttons and their 
 3. Click **Accept**, quit and start the game again. The language changes on the next launch.
 
 The translation is `GeneralsMD/Code/Data/Uzbek/Generals.str`; `python3 GeneralsMD/Code/Tools/gametext.py check` verifies it against the English table.
+
+The Uzbek text names keys the way a Mac keyboard labels them: **Control**, **Option**, **Return**.
 
 ![The skirmish menu in Uzbek](docs/uzbekcha-menyu.jpg)
 

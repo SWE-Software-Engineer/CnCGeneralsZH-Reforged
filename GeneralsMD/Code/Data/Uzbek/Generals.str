@@ -1098,11 +1098,11 @@ KEYBOARD:Shift+
 END
 
 KEYBOARD:Alt+
-"Alt+"
+"Option+"
 END
 
 KEYBOARD:Ctrl+
-"Ctrl+"
+"Control+"
 END
 
 TOOLTIP:ScienceCost
@@ -2854,7 +2854,7 @@ TOOLTIP:CreateGame
 END
 
 TOOLTIP:ChatWindow
-"Bu chat oynasiga xabar yuborish uchun pastdagi matn maydoniga yozing va Enter bosing. Boshqa o'yinchilar o'qib, javob bera oladi"
+"Bu chat oynasiga xabar yuborish uchun pastdagi matn maydoniga yozing va Return bosing. Boshqa o'yinchilar o'qib, javob bera oladi"
 END
 
 TOOLTIP:StopSearch
@@ -2870,7 +2870,7 @@ TOOLTIP:UnknownGame
 END
 
 TOOLTIP:textentrybox
-"Yuqoridagi chat oynasiga xabar yuborish uchun shu matn maydoniga yozing va Enter bosing"
+"Yuqoridagi chat oynasiga xabar yuborish uchun shu matn maydoniga yozing va Return bosing"
 END
 
 TOOLTIP:PlayersInLobby
@@ -3506,7 +3506,7 @@ GUI:UseCamera
 END
 
 Mouse:Windows
-"Windows kursori"
+"Tizim kursori"
 END
 
 Mouse:W3D
@@ -14494,7 +14494,7 @@ ACADEMY:UseTunnelNetwork
 END
 
 ACADEMY:UseControlGroups
-"Katta armiyani boshqarish ba'zan qiyin kechadi. Ko'p birlikni oson boshqarish yo'llaridan biri - \"nazorat guruhi\" tuzish. Kerakli birliklar guruhini tanlab, \"Ctrl\" va biror raqamni birga bosing. Endi shu raqamni bosganingizda o'sha guruh tanlanadi. Raqamni ikki marta tez bossangiz, kamera guruh ustiga keladi"
+"Katta armiyani boshqarish ba'zan qiyin kechadi. Ko'p birlikni oson boshqarish yo'llaridan biri - \"nazorat guruhi\" tuzish. Kerakli birliklar guruhini tanlab, \"Control\" va biror raqamni birga bosing. Endi shu raqamni bosganingizda o'sha guruh tanlanadi. Raqamni ikki marta tez bossangiz, kamera guruh ustiga keladi"
 END
 
 ACADEMY:UseSecondaryIncomeMethods
@@ -16578,7 +16578,7 @@ GUI:AudioDevice
 END
 
 TOOLTIP:AudioDevice
-"O'yin ovozi chiqadigan karnay yoki quloqchin. Standart tanlov Windows'ga ergashadi va garnitura ulaganingizda u bilan birga o'tadi. Qabul bosilganda kuchga kiradi."
+"O'yin ovozi chiqadigan karnay yoki quloqchin. Standart tanlov macOS'ga ergashadi va garnitura ulaganingizda u bilan birga o'tadi. Qabul bosilganda kuchga kiradi."
 END
 
 GUI:AudioDeviceDefault
@@ -18398,7 +18398,7 @@ GUI:HotkeysPressLetter
 END
 
 GUI:HotkeysPressHold
-"Tugma yoki faqat Ctrl, Alt yoki Shift ni bosing. Esc bekor qiladi."
+"Tugma yoki faqat Control, Option yoki Shift ni bosing. Esc bekor qiladi."
 END
 
 GUI:HotkeysWaiting
@@ -18990,7 +18990,7 @@ GUI:LoadTip2
 END
 
 GUI:LoadTip3
-"Ctrl+D ekrandagi siz tanlagan turdagi barcha birliklarni tanlaydi. Butun xarita uchun ikki marta bosing."
+"Control+D ekrandagi siz tanlagan turdagi barcha birliklarni tanlaydi. Butun xarita uchun ikki marta bosing."
 END
 
 GUI:LoadTip4
@@ -18998,11 +18998,11 @@ GUI:LoadTip4
 END
 
 GUI:LoadTip5
-"Qurish tugmasida Shift beshtasini, Ctrl yigirmatasini navbatga qo'yadi."
+"Qurish tugmasida Shift beshtasini, Control yigirmatasini navbatga qo'yadi."
 END
 
 GUI:LoadTip6
-"Birlik tugmasida Ctrl va Alt ni bosib tursangiz, zavod uni to'xtovsiz quraveradi."
+"Birlik tugmasida Control va Option ni bosib tursangiz, zavod uni to'xtovsiz quraveradi."
 END
 
 GUI:LoadTip7
@@ -19014,7 +19014,7 @@ GUI:LoadTip8
 END
 
 GUI:LoadTip9
-"Kamerani burayotganda yoki binoni tortayotganda Ctrl ni bosib tursangiz, u 45 darajadan buriladi. Binoda u to'rga joylashni ham almashtiradi."
+"Kamerani burayotganda yoki binoni tortayotganda Control ni bosib tursangiz, u 45 darajadan buriladi. Binoda u to'rga joylashni ham almashtiradi."
 END
 
 GUI:LoadTip10
@@ -19378,7 +19378,7 @@ GUI:MoneyTransferReceived
 END
 
 TOOLTIP:MoneyTransfer
-"Miqdorni tanlash uchun aylantiring yoki - va + ni bosing: har qadam 100, Ctrl bilan 1 000, Shift bilan 10 000, ikkalasi bilan 100 000. \"Yuborish\" pulni topshiradi."
+"Miqdorni tanlash uchun aylantiring yoki - va + ni bosing: har qadam 100, Control bilan 1 000, Shift bilan 10 000, ikkalasi bilan 100 000. \"Yuborish\" pulni topshiradi."
 END
 
 GUI:DiplomacyPing
@@ -20214,7 +20214,7 @@ GUI:EvacuateOrder1
 END
 
 OPTIONTIP:EvacuateOrder
-"Transportning \"Tushirish\" tugmasi nima qilishi: joyni so'rab, o'sha yerga borib tushiradi yoki hammani turgan joyida chiqaradi. Alt ni bosib tursangiz, ikkinchisi bajariladi."
+"Transportning \"Tushirish\" tugmasi nima qilishi: joyni so'rab, o'sha yerga borib tushiradi yoki hammani turgan joyida chiqaradi. Option ni bosib tursangiz, ikkinchisi bajariladi."
 END
 
 GUI:OptionsTabWater
@@ -22834,27 +22834,27 @@ GUI:HintEscBack
 END
 
 GUI:HintEscNoEnterYes
-"Esc: Yo'q  ·  Enter: Ha"
+"Esc: Yo'q  ·  Return: Ha"
 END
 
 GUI:HintEscEnterNo
-"Esc va Enter: Yo'q"
+"Esc va Return: Yo'q"
 END
 
 GUI:HintEscCancelEnterYes
-"Esc: Bekor  ·  Enter: Ha"
+"Esc: Bekor  ·  Return: Ha"
 END
 
 GUI:HintEscCancelEnterNo
-"Esc: Bekor  ·  Enter: Yo'q"
+"Esc: Bekor  ·  Return: Yo'q"
 END
 
 GUI:HintEscCancelEnterOk
-"Esc: Bekor  ·  Enter: OK"
+"Esc: Bekor  ·  Return: OK"
 END
 
 GUI:HintEscEnterOk
-"Esc va Enter: OK"
+"Esc va Return: OK"
 END
 
 GUI:HintEscCancel
@@ -23082,7 +23082,7 @@ GUI:GameModeSoloQuestion
 END
 
 GUI:GameModeHint
-"Esc - bekor, Enter - yoritilganini tanlaydi"
+"Esc - bekor, Return - yoritilganini tanlaydi"
 END
 
 GUI:GameModeClassicSeats
@@ -24150,7 +24150,7 @@ OPTIONTIP:Resolution
 END
 
 OPTIONTIP:WindowMode
-"Chegarasiz rejimda Alt+Tab bosganda ekran qorayib qolmaydi. To'liq ekranda monitornikidan kichikroq aniqlikni ishlatish mumkin."
+"Chegarasiz rejimda Command+Tab bosganda ekran qorayib qolmaydi. To'liq ekranda monitornikidan kichikroq aniqlikni ishlatish mumkin."
 END
 
 OPTIONTIP:Monitor
@@ -24498,7 +24498,7 @@ OPTIONTIP:MenuBackground
 END
 
 OPTIONTIP:AudioDevice
-"O'yin ovoz chiqaradigan kolonka yoki quloqchin. Standart - quloqchin ulaganingizda Windows ga ergashadi."
+"O'yin ovoz chiqaradigan kolonka yoki quloqchin. Standart - quloqchin ulaganingizda macOS'ga ergashadi."
 END
 
 OPTIONTIP:SpeakerType
@@ -24906,7 +24906,7 @@ GUI:LobbyEmptyLan
 END
 
 GUI:LobbyHintJoin
-"Enter tanlangan o'yinga qo'shadi"
+"Return tanlangan o'yinga qo'shadi"
 END
 
 GUI:LobbyHintHost
@@ -25334,7 +25334,7 @@ GUI:SPSaveLoad
 END
 
 GUI:SPHintEscEnterSaves
-"Esc - bekor, Enter - saqlaydi"
+"Esc - bekor, Return - saqlaydi"
 END
 
 GUI:ReplayBadName
