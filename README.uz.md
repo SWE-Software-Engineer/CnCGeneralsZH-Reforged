@@ -27,6 +27,14 @@ Ikkala o‘yin papkasini Mac’da saqlang. Keyingi safar **Applications** ichida
 
 **“No INIZH.big” yoki “No Textures.big” chiqyaptimi?** Finder’da xabarda ko‘rsatilgan faylni qidiring. O‘yin oynasida shu fayl joylashgan papkani tanlang. Faqat ikkita faylni ko‘chirish yetmaydi. RAR, `setup.exe` yoki `data*.bin` turgan papka ham mos kelmaydi. [Papkalarning joylashuv namunasi](docs/macos-uz.md#yangi-macda-ornatish)
 
+## O‘yin fayllari va o‘ynash
+
+**O‘yin fayllari.** Generals va Zero Hour ma’lumotlari Electronic Arts mulki, ular bu repoda yo‘q va bo‘lmaydi. Qonuniy manba — Steam’dagi [Command & Conquer The Ultimate Collection](https://store.steampowered.com/bundle/39394) yoki EA app. U yerdagi nusxalar faqat Windows uchun, shuning uchun o‘yinni Windows kompyuterda o‘rnatib, papkalarini Mac’ga ko‘chirasiz. [Qadamma-qadam yo‘riqnoma](docs/oyin-fayllari.md)
+
+**Tekshirish.** Terminal’da loyiha papkasidan `./check-install-macos.sh` ni ishga tushiring. Skript Mac, ilova va ikkala o‘yin papkasini tekshirib, nima yetishmayotganini o‘zbekcha aytadi.
+
+**O‘ynashni o‘rganish.** [O‘ynash qo‘llanmasi](docs/oynash-qollanmasi.md): uch tomon, sichqoncha sozlamasi, pul va quvvat, birinchi 10 daqiqa, tarmoqda o‘ynash.
+
 ![Neft minoralari yonidagi jang](.github/media/hero.jpg)
 
 ## Loyiha haqida

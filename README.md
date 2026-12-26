@@ -25,6 +25,14 @@ Keep both game folders on your Mac. Next time, open the app directly from Applic
 
 **Can’t find the right folder?** In Finder, search for `INIZH.big`, then choose its enclosing folder in the game. The two filenames above identify full installations. Keep the rest of the files too. A compressed archive, a Windows installer or a folder of `.bin` files won’t work directly. [Where the app looks for game data](docs/configuration.md#macos-and-linux-install-discovery)
 
+## Game files and how to play
+
+**Game files** · The Generals and Zero Hour data belongs to Electronic Arts. It is not in this repository and never will be. The legal source is [Command & Conquer The Ultimate Collection](https://store.steampowered.com/bundle/39394) on Steam, or the EA app. Those copies are Windows only, so you install the games on a Windows computer and copy their folders to your Mac. [Step-by-step guide](docs/game-files.md)
+
+**Check your setup** · Run `./check-install-macos.sh` from the project folder in Terminal. It checks your Mac, the app and both game folders and says what is missing (output in Uzbek).
+
+**Learn to play** · [How to play](docs/how-to-play.md): the three sides, mouse setup, money and power, the first 10 minutes, network play.
+
 ![A battle near two oil derricks](.github/media/hero.jpg)
 
 ## For developers
