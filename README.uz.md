@@ -10,7 +10,7 @@ O‘yin Mac’da Metal orqali ishlaydi. Ilovani Finder yordamida o‘rnatasiz. W
 
 **DMG ichida faqat o‘yin dvigateli bor.** Sizga o‘zingizdagi **Generals** va **Zero Hour** o‘yinlarining to‘liq o‘rnatilgan papkalari ham kerak.
 
-[**Mac uchun Zero Hour Reforged 5.1.0 R3 ni yuklab olish (.dmg)**](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/download/macos-5.1.0-r3-arm64/Zero-Hour-Reforged.dmg) · [Reliz haqida](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/tag/macos-5.1.0-r3-arm64)
+[**Mac uchun Zero Hour Reforged 5.1.0 R4 ni yuklab olish (.dmg)**](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/download/macos-5.1.0-r4-arm64/Zero-Hour-Reforged.dmg) · [Reliz haqida](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/tag/macos-5.1.0-r4-arm64)
 
 ## O‘rnatish va o‘ynash
 
@@ -26,6 +26,18 @@ Ikkala o‘yin papkasini Mac’da saqlang. Keyingi safar **Applications** ichida
 **macOS dasturchini tekshira olmadi.** Ilova mahalliy imzolangan, Apple tekshiruvidan o‘tmagan. Yuklagan faylingizga ishonsangiz, [Apple yo‘riqnomasini](https://support.apple.com/en-us/102445) ko‘ring. Birinchi urinishdan keyin **System Settings → Privacy & Security → Open Anyway** tugmasi paydo bo‘lishi mumkin. Tizim zararli dastur yoki buzilgan fayl haqida xabar bersa, davom etmang.
 
 **“No INIZH.big” yoki “No Textures.big” chiqyaptimi?** Finder’da xabarda ko‘rsatilgan faylni qidiring. O‘yin oynasida shu fayl joylashgan papkani tanlang. Faqat ikkita faylni ko‘chirish yetmaydi. RAR, `setup.exe` yoki `data*.bin` turgan papka ham mos kelmaydi. [Papkalarning joylashuv namunasi](docs/macos-uz.md#yangi-macda-ornatish)
+
+## O‘yinni o‘zbekcha qilish
+
+R4 versiyasidan boshlab o‘yin to‘liq o‘zbek tilida: menyular, sozlamalar, tugmalar va ularning izohlari, binolar va birliklar nomi, general kuchlari, topshiriq matnlari va maslahatlar — jami 6 740 ta yozuv. Askarlarning ovozi asl holicha (inglizcha) qoladi.
+
+1. O‘yinni oching va yuqori o‘ng burchakdagi ⚙ (sozlamalar) tugmasini bosing.
+2. Sozlamalar ichidan **Language** (Til) ro‘yxatini toping va **O'zbekcha** ni tanlang. U umumiy (**General**) sahifada, **Game** guruhida turadi.
+3. **Accept** tugmasini bosing, o‘yindan chiqib, qayta oching. Til keyingi ochilishda almashadi.
+
+Qaytarish uchun xuddi shu ro‘yxatdan **English** ni tanlang. Terminal orqali ham bo‘ladi: `Options.ini` fayliga `TextLanguage = 7` qatori o‘zbekchani yoqadi (fayl `~/Library/Application Support/Command and Conquer Generals Zero Hour Data/` ichida).
+
+![O‘zbekcha menyu](docs/uzbekcha-menyu.jpg)
 
 ## O‘yin fayllari va o‘ynash
 

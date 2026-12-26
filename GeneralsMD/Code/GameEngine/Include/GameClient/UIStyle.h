@@ -250,7 +250,7 @@ namespace UIStyle
 	/// Clipping is off afterwards either way
 	void coverImage( const Image *image, Int x, Int y, Int width, Int height, const IRegion2D *within = NULL );
 	/// a rating to two decimals, the language's way: 22.70 in English and Arabic, 22,70 in Turkish, German, French,
-	/// Russian and Ukrainian; sign puts a + before a rise, for a change.  Never "-0.00".
+	/// Russian, Ukrainian and Uzbek; sign puts a + before a rise, for a change.  Never "-0.00".
 	UnicodeString ratingTextIn( Real rating, Bool sign, Int language );
 	UnicodeString ratingText( Real rating, Bool sign = FALSE );
 	/// an Elo, the AI rating, as a whole number rounded half up: 1213, +12 for a change.  Never "-0".
@@ -261,7 +261,7 @@ namespace UIStyle
 	/// part of whole in whole percent, rounded half up; 0 with no whole
 	Int percent( Int part, Int whole );
 	/// a percentage the language's way: 55% in English and Arabic, %55 in Turkish (as the load screen's YÜKLENİYOR %81),
-	/// 55 % in German, French, Russian and Ukrainian
+	/// 55 % in German, French, Russian, Ukrainian and Uzbek
 	UnicodeString percentTextIn( Int value, Int language );
 	UnicodeString percentText( Int value );
 	/// how a rating's move reads: a rise GOLD, a fall MUTED (the score screen's winner and defeat),

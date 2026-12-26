@@ -8,7 +8,7 @@ This community build runs natively with Metal. You can install it in Finder with
 
 **Before you download** · You need macOS 13 or later, a Mac with an Apple M-series chip and the installed game files from your own copies of **Generals** and **Zero Hour**. The DMG contains the engine only. Check your chip in **Apple menu → About This Mac**. This download does not support Intel Macs.
 
-[**Download Zero Hour Reforged 5.1.0 R3 for Mac (.dmg)**](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/download/macos-5.1.0-r3-arm64/Zero-Hour-Reforged.dmg) · [Release notes and checksum](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/tag/macos-5.1.0-r3-arm64)
+[**Download Zero Hour Reforged 5.1.0 R4 for Mac (.dmg)**](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/download/macos-5.1.0-r4-arm64/Zero-Hour-Reforged.dmg) · [Release notes and checksum](https://github.com/SWE-Software-Engineer/CnCGeneralsZH-Reforged/releases/tag/macos-5.1.0-r4-arm64)
 
 ## Install and play
 
@@ -24,6 +24,18 @@ Keep both game folders on your Mac. Next time, open the app directly from Applic
 **macOS can’t verify the developer** · This build is ad-hoc signed and has no Apple notarization. If you trust this download, check [Apple’s guide to opening apps safely](https://support.apple.com/en-us/102445). After the first attempt, **System Settings → Privacy & Security → Open Anyway** may be available. Stop if macOS reports malware or damage.
 
 **Can’t find the right folder?** In Finder, search for `INIZH.big`, then choose its enclosing folder in the game. The two filenames above identify full installations. Keep the rest of the files too. A compressed archive, a Windows installer or a folder of `.bin` files won’t work directly. [Where the app looks for game data](docs/configuration.md#macos-and-linux-install-discovery)
+
+## Playing in Uzbek
+
+From R4 the whole game is available in Uzbek: menus, options, buttons and their tooltips, unit and building names, general's powers, mission texts and hints, 6,740 strings in all. Unit voices stay in English.
+
+1. Start the game and click the ⚙ (options) button in the top right corner.
+2. Find the **Language** list (General page, Game group) and pick **O'zbekcha**. The same switch is `TextLanguage = 7` in `Options.ini`, or `-language uzbek` on the command line.
+3. Click **Accept**, quit and start the game again. The language changes on the next launch.
+
+The translation is `GeneralsMD/Code/Data/Uzbek/Generals.str`; `python3 GeneralsMD/Code/Tools/gametext.py check` verifies it against the English table.
+
+![The skirmish menu in Uzbek](docs/uzbekcha-menyu.jpg)
 
 ## Game files and how to play
 

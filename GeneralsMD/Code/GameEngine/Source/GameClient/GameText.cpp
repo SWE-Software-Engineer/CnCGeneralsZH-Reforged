@@ -267,6 +267,7 @@ static const char *const TheTextLanguageOverlays[ TEXT_LANGUAGE_COUNT ] =
 	"Data\\Russian\\Generals.str",
 	"Data\\French\\Generals.str",
 	"Data\\Arabic\\Generals.str",
+	"Data\\Uzbek\\Generals.str",
 };
 
 //----------------------------------------------------------------------------
